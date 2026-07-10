@@ -1,0 +1,10 @@
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #d63384, #f8b400);
+    z-index: 9999;
+    transition: width .15s linear;
+    border-radius: 0 10px 10px 0;
+}

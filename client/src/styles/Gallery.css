@@ -1,0 +1,134 @@
+.gallery {
+    padding: 80px 10%;
+    background: #fff;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.gallery-heading h2 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.gallery-heading p {
+    color: #666;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+/* ---------- LIGHTBOX ---------- */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+
+    cursor: zoom-out;
+}
+
+.lightbox-image {
+    max-width: 90%;
+    max-height: 90vh;
+
+    border-radius: 15px;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+
+    object-fit: contain;
+
+    animation: zoom .3s ease;
+}
+
+/* ===== Lightbox Controls ===== */
+
+.close-btn,
+.prev-btn,
+.next-btn {
+    position: absolute;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 28px;
+    font-weight: bold;
+    color: #d63384;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.close-btn:hover,
+.prev-btn:hover,
+.next-btn:hover {
+    background: #d63384;
+    color: white;
+    transform: scale(1.1);
+}
+
+.close-btn {
+    top: 30px;
+    right: 30px;
+}
+
+.prev-btn {
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.next-btn {
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.prev-btn:hover,
+.next-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+@keyframes zoom {
+
+    from {
+        transform: scale(.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
